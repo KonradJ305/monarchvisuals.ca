@@ -4,9 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Konrad Jozwiak — Videographer</title>
+  <meta name="description" content="Konrad Jozwiak is a GTA videographer filming automotive, fitness and real estate content across Toronto and the Greater Toronto Area." />
+  <link rel="canonical" href="https://monarchvisuals.ca/" />
+  <meta name="theme-color" content="#080808" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://monarchvisuals.ca/" />
+  <meta property="og:title" content="Konrad Jozwiak — Videographer" />
+  <meta property="og:description" content="Automotive, fitness and real estate videography across the GTA." />
+  <meta property="og:image" content="https://monarchvisuals.ca/media/gt3rs-still.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Neue+Haas+Grotesk+Display+Pro:wght@400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -304,34 +315,32 @@
       background: var(--gray);
       cursor: none;
     }
-    .portfolio-item:nth-child(1) { grid-column: span 7; grid-row: span 2; }
-    .portfolio-item:nth-child(2) { grid-column: span 5; }
-    .portfolio-item:nth-child(3) { grid-column: span 5; }
+    /* Item 1 is the vertical (9:16) gym clip; the rest are 16:9 car clips shown uncropped. */
+    .portfolio-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+    .portfolio-item:nth-child(2) { grid-column: span 7; }
+    .portfolio-item:nth-child(3) { grid-column: span 7; }
     .portfolio-item:nth-child(4) { grid-column: span 4; }
     .portfolio-item:nth-child(5) { grid-column: span 4; }
     .portfolio-item:nth-child(6) { grid-column: span 4; }
 
     .portfolio-item .img-wrap {
       width: 100%;
-      padding-bottom: 75%;
+      aspect-ratio: 16 / 9;
       position: relative;
       overflow: hidden;
     }
-    .portfolio-item:nth-child(1) .img-wrap { padding-bottom: 120%; }
-    .portfolio-item:nth-child(2) .img-wrap,
-    .portfolio-item:nth-child(3) .img-wrap { padding-bottom: 65%; }
+    .portfolio-item:nth-child(1) .img-wrap { aspect-ratio: auto; height: 100%; }
 
     .portfolio-item .img-placeholder {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #111;
       overflow: hidden;
     }
-    .portfolio-item:hover .img-placeholder { transform: scale(1.04); }
+    .portfolio-item .img-placeholder video,
+    .portfolio-item .img-placeholder img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
 
     .portfolio-item .overlay {
       position: absolute;
@@ -344,6 +353,7 @@
       padding: 24px;
     }
     .portfolio-item:hover .overlay { opacity: 1; }
+    @media (hover: none) { .portfolio-item .overlay { opacity: 1; } }
     .overlay-content .tag {
       font-size: 10px;
       letter-spacing: 0.15em;
@@ -568,7 +578,7 @@
     .cta-sub {
       margin-top: 28px;
       font-size: 12px;
-      color: var(--gray);
+      color: var(--mid);
       position: relative;
       z-index: 1;
       letter-spacing: 0.05em;
@@ -591,7 +601,7 @@
     .footer-logo span { color: var(--accent); font-style: italic; }
     .footer-copy {
       font-size: 11px;
-      color: var(--gray);
+      color: var(--mid);
       letter-spacing: 0.06em;
     }
     .footer-links {
@@ -617,8 +627,12 @@
       .portfolio-item:nth-child(1) { grid-column: span 12; }
       .portfolio-item:nth-child(2), .portfolio-item:nth-child(3) { grid-column: span 12; }
       .portfolio-item:nth-child(4), .portfolio-item:nth-child(5), .portfolio-item:nth-child(6) { grid-column: span 12; }
-      .about-section { grid-template-columns: 1fr; }
-      .about-img-side { display: none; }
+      .portfolio-item:nth-child(1) { grid-row: auto; }
+      .portfolio-item:nth-child(1) .img-wrap { height: auto; aspect-ratio: 4 / 5; }
+      .about-section { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-side { max-width: 420px; }
+      .about-corner { display: none; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
       .specialties-grid { grid-template-columns: 1fr; }
       footer { flex-direction: column; gap: 24px; text-align: center; }
     }
@@ -640,6 +654,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </nav>
 
   <!-- HERO -->
@@ -653,7 +668,7 @@
       <span class="line"><span class="outline">That Sell.</span></span>
     </h1>
     <div class="hero-sub">
-      <p>Realtor. Automotive. Fitness. Turning spaces, cars, and bodies into something worth seeing.</p>
+      <p>Realtor. Automotive. Fitness. Turning spaces, cars, and athletes into something worth watching.</p>
       <div class="scroll-hint">Scroll</div>
     </div>
     <div class="hero-number">Based in GTA &nbsp;/&nbsp; 2026</div>
@@ -668,7 +683,7 @@
       <span>GTA & Toronto</span><span class="sep">✦</span>
       <span>Commercial</span><span class="sep">✦</span>
       <span>Editorial</span><span class="sep">✦</span>
-      <span>Real Estate Photography</span><span class="sep">✦</span>
+      <span>Real Estate Videography</span><span class="sep">✦</span>
       <span>Automotive Shoots</span><span class="sep">✦</span>
       <span>Gym & Fitness</span><span class="sep">✦</span>
       <span>GTA & Toronto</span><span class="sep">✦</span>
@@ -681,42 +696,13 @@
   <section class="section">
     <div class="section-header">
       <h2 class="section-title">Selected<br><em>Work</em></h2>
-      <a href="realtor.html" class="section-link">View all work</a>
+      <a href="cars.html" class="section-link">View all work</a>
     </div>
     <div class="portfolio-grid">
-      <!-- Item 1 — Large Feature -->
       <div class="portfolio-item">
         <div class="img-wrap">
           <div class="img-placeholder">
-            <video src="realtor luxurie listing.mp4" autoplay muted loop style="width:100%; height:100%; object-fit:cover;"></video>
-          </div>
-          <div class="overlay">
-            <div class="overlay-content">
-              <div class="tag">Automotive · GT3 RS</div>
-              <div class="title">Close up</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Item 2 -->
-      <div class="portfolio-item" style="background: none;">
-        <div class="img-wrap">
-          <div class="img-placeholder">
-            <video src="Auto high end dtail.mp4" autoplay muted loop style="width:100%; height:100%; object-fit:cover;"></video>
-          </div>
-          <div class="overlay">
-            <div class="overlay-content">
-              <div class="tag">Automotive</div>
-              <div class="title">High-End Detail</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Item 3 -->
-      <div class="portfolio-item" style="background: none;">
-        <div class="img-wrap">
-          <div class="img-placeholder">
-            <video src="gym preformance.mp4" autoplay muted loop style="width:100%; height:100%; object-fit:cover;"></video>
+            <video src="media/gym-performance.mp4" poster="media/gym-performance.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Gym performance training clip"></video>
           </div>
           <div class="overlay">
             <div class="overlay-content">
@@ -726,16 +712,15 @@
           </div>
         </div>
       </div>
-      <!-- Items 4-6 -->
       <div class="portfolio-item">
         <div class="img-wrap">
           <div class="img-placeholder">
-            <img src="space interiors.jpg" alt="Space Interiors" style="width:100%; height:100%; object-fit:cover;">
+            <video src="media/gt3rs-closeup.mp4" poster="media/gt3rs-closeup.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Porsche GT3 RS close-up clip"></video>
           </div>
           <div class="overlay">
             <div class="overlay-content">
-              <div class="tag">Automotive</div>
-              <div class="title">Still</div>
+              <div class="tag">Automotive · GT3 RS</div>
+              <div class="title">Close Up</div>
             </div>
           </div>
         </div>
@@ -743,7 +728,33 @@
       <div class="portfolio-item">
         <div class="img-wrap">
           <div class="img-placeholder">
-            <video src="speed in motion goodcopy02.mp4" autoplay muted loop style="width:100%; height:100%; object-fit:cover;"></video>
+            <video src="media/gt3rs-detail.mp4" poster="media/gt3rs-detail.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Porsche GT3 RS detail clip"></video>
+          </div>
+          <div class="overlay">
+            <div class="overlay-content">
+              <div class="tag">Automotive · GT3 RS</div>
+              <div class="title">High-End Detail</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="img-wrap">
+          <div class="img-placeholder">
+            <img src="media/gt3rs-still.jpg" alt="Porsche GT3 RS in a showroom, rear view" loading="lazy">
+          </div>
+          <div class="overlay">
+            <div class="overlay-content">
+              <div class="tag">Automotive · Still</div>
+              <div class="title">Showroom</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="img-wrap">
+          <div class="img-placeholder">
+            <video src="media/gt3rs-motion.mp4" poster="media/gt3rs-motion.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Porsche GT3 RS rear wing clip"></video>
           </div>
           <div class="overlay">
             <div class="overlay-content">
@@ -756,12 +767,12 @@
       <div class="portfolio-item">
         <div class="img-wrap">
           <div class="img-placeholder">
-            <video src="body car02.mp4" autoplay muted loop style="width:100%; height:100%; object-fit:cover;"></video>
+            <video src="media/gt3rs-sill.mp4" poster="media/gt3rs-sill.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Porsche GT3 RS door sill detail clip"></video>
           </div>
           <div class="overlay">
             <div class="overlay-content">
               <div class="tag">Automotive</div>
-              <div class="title">Interior</div>
+              <div class="title">Interior Detail</div>
             </div>
           </div>
         </div>
@@ -802,7 +813,7 @@
       <p class="about-label">About Me</p>
       <h2 class="about-title">Konrad<br><em>Jozwiak</em></h2>
       <p class="about-body">
-        Based in the Greater Toronto Area, I'm a videographer specializing in real estate, automotive, and fitness content. I work with realtors, dealerships, gym brands, and athletes to produce imagery that converts — not just looks good.<br><br>
+        Based in the Greater Toronto Area, I'm a videographer specializing in real estate, automotive, and fitness content. I work with realtors, dealerships, gym brands, and athletes to produce video that converts — not just looks good.<br><br>
         Every shoot is approached with intention. The right light, the right angle, the right moment. Nothing generic.
       </p>
       <div class="about-stats">
@@ -822,7 +833,7 @@
     </div>
     <div class="about-img-side">
       <div class="about-img-frame">
-        <img src="body.jpg" alt="Konrad Jozwiak" style="width:100%; height:100%; object-fit:cover;">
+        <img src="media/konrad.jpg" alt="Konrad Jozwiak in the gym" loading="lazy" style="width:100%; height:100%; object-fit:cover;">
       </div>
       <div class="about-corner"></div>
     </div>
@@ -843,7 +854,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="footer-logo">Konrad <span>Jozwiak</span></div>
-    <p class="footer-copy">© 2026 · All Rights Reserved</p>
+    <p class="footer-copy">© <span data-year>2026</span> · All Rights Reserved</p>
     <ul class="footer-links">
       <li><a href="realtor.html">Realtor</a></li>
       <li><a href="cars.html">Cars</a></li>
@@ -851,27 +862,11 @@
     </ul>
   </footer>
 
+  <script src="site.js"></script>
   <script>
-    // Cursor
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursorRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-    function animCursor() {
-      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
-      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-      requestAnimationFrame(animCursor);
-    }
-    animCursor();
-    document.querySelectorAll('a, .portfolio-item').forEach(el => {
-      el.addEventListener('mouseenter', () => { cursor.style.width = '6px'; cursor.style.height = '6px'; ring.style.width = '56px'; ring.style.height = '56px'; });
-      el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; ring.style.width = '36px'; ring.style.height = '36px'; });
-    });
-
-    // Scroll reveal
+    // Scroll reveal (fade/slide only, no scaling)
     const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
+      entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; obs.unobserve(e.target); } });
     }, { threshold: 0.1 });
     document.querySelectorAll('.specialty-card, .about-text, .stat-number').forEach(el => {
       el.style.opacity = '0';
